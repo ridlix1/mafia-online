@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAFIA ONLINE — Noir Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-lobby">
+  <div class="bg-glow"></div>
+
+  <div class="container">
+    <header class="game-header">
+      <div class="logo-badge">🕵️‍♂️</div>
+      <h1>MAFIA <span>ONLINE</span></h1>
+      <p class="subtitle">L-Mdina katna3ess... w l-Mafia katfiq</p>
+    </header>
+
+    <!-- Voice Bar & Players Mic List -->
+    <div id="voice-panel" class="voice-panel glass-card hidden">
+      <div class="voice-bar">
+        <button id="mic-btn" class="mic-btn on">🎙️ Mic: ON</button>
+        <span id="voice-status" class="voice-status">Sot khdam l kolchi</span>
+      </div>
+      <div id="voice-roster" class="voice-roster"></div>
+    </div>
+
+    <!-- Screen 1: Home -->
+    <div id="home-screen" class="card glass-card fade-in">
+      <p id="invite-notice" class="invite-notice hidden"></p>
+      <div class="input-group">
+        <input type="text" id="player-name" placeholder="Dkhel smiytek..." maxlength="15" />
+      </div>
+      <button id="create-btn" class="btn primary">✨ Create New Room</button>
+      <div id="join-section">
+        <div class="divider"><span>AWLA DKHEL B CODE</span></div>
+        <div class="input-group">
+          <input type="text" id="room-code-input" placeholder="Code d Room (4 arqam)" maxlength="4" />
+        </div>
+        <button id="join-btn" class="btn secondary">🚪 Join Room</button>
+      </div>
+      <p id="error-text" class="error"></p>
+    </div>
+
+    <!-- Screen 2: Lobby -->
+    <div id="lobby-screen" class="card glass-card fade-in hidden">
+      <div class="room-header">
+        <span class="label">ROOM CODE</span>
+        <div id="display-code" class="badge">----</div>
+      </div>
+
+      <div class="share-box">
+        <input type="text" id="invite-link-input" readonly />
+        <button id="copy-link-btn" class="btn secondary">🔗 Copy Link d Room</button>
+      </div>
+
+      <p class="muted">Sift had l-lien l s7abek (min 4 la3aba — Hakim mn 6):</p>
+      <ul id="lobby-players" class="player-list"></ul>
+      <button id="start-btn" class="btn primary pulse-btn hidden">🔥 Bda L-Game</button>
+      <p id="waiting-host" class="muted">⏳ Tsena l-Host ybda l-game...</p>
+    </div>
+
+    <!-- Screen 3: Game -->
+    <div id="game-screen" class="card glass-card fade-in hidden">
+      <div class="phase-indicator" id="phase-badge">🌙 L-LIL</div>
+
+      <div class="role-box" id="role-card">
+        <span class="role-label">Dawr dialek</span>
+        <strong id="my-role">---</strong>
+      </div>
+
+      <div id="news-banner" class="banner"></div>
+      <div id="detective-alert" class="alert hidden"></div>
+
+      <!-- بانيل خاصة بالحكيم قبل التصويت -->
+      <div id="hakim-panel" class="hakim-box hidden">
+        <p>🧙‍♂️ <strong>Bassirat l-Hakim (Qbel T-taswit):</strong> Khtar 2 la3aba bach t3ref wach chi wahd fihom Mafia!</p>
+        <button id="hakim-skip-btn" class="btn secondary">Doz l T-taswit bla ma t-sowel</button>
+      </div>
+
+      <h3 id="action-title" class="section-title">L-La3aba f l-Mdina:</h3>
+      <div id="players-grid" class="grid"></div>
+      <button id="skip-vote-btn" class="btn secondary hidden">⏭️ Skip Vote (Matsswetch)</button>
+      <p id="status-msg" class="status"></p>
+    </div>
+
+    <!-- Screen 4: Game Over -->
+    <div id="gameover-screen" class="card glass-card fade-in hidden">
+      <h2 id="winner-title"></h2>
+      <p id="final-news" class="banner"></p>
+      <h3 class="section-title">🎭 Kachf l-Adwar:</h3>
+      <ul id="reveal-list" class="player-list"></ul>
+      <button onclick="window.location.href = window.location.pathname" class="btn primary">🔄 L3eb Marra Okhra</button>
+    </div>
+  </div>
+
+  <!-- Container مخفي فيه الصوت ديال اللاعبين -->
+  <div id="audio-container"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+:root {
+  --bg-primary: #070b14;
+  --bg-secondary: #0f172a;
+  --accent-red: #f43f5e;
+  --accent-red-glow: rgba(244, 63, 94, 0.45);
+  --accent-blue: #38bdf8;
+  --accent-gold: #f59e0b;
+  --glass-bg: rgba(15, 23, 42, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', 'Cairo', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1e1b4b 0%, #070b14 70%);
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 18px;
+  transition: background 1s ease;
+  overflow-x: hidden;
+}
+
+/* ثيم الليل والنهار الديناميكي */
+body.theme-night {
+  background: radial-gradient(circle at top, #1e1b4b 0%, #050811 75%);
+}
+
+body.theme-day {
+  background: radial-gradient(circle at top, #451a03 0%, #0f172a 75%);
+}
+
+.bg-glow {
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  background: var(--accent-red);
+  filter: blur(150px);
+  opacity: 0.18;
+  top: -80px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+
+/* Header & Logo */
+.game-header {
+  margin-bottom: 22px;
+}
+
+.logo-badge {
+  font-size: 38px;
+  margin-bottom: 4px;
+  filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.6));
+}
+
+h1 {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #ffffff;
+  text-shadow: 0 2px 15px rgba(244, 63, 94, 0.5);
+}
+
+h1 span {
+  color: var(--accent-red);
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* Glass Cards */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+}
+
+.card {
+  padding: 24px;
+  border-radius: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.fade-in {
+  animation: fadeInUp 0.35s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Inputs & Buttons */
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(2, 6, 23, 0.75);
+  color: #fff;
+  font-size: 15px;
+  text-align: center;
+  transition: 0.25s;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent-red);
+  box-shadow: 0 0 15px var(--accent-red-glow);
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: 6px;
+  letter-spacing: 0.5px;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.primary {
+  background: linear-gradient(135deg, #f43f5e, #be123c);
+  color: white;
+  box-shadow: 0 6px 20px var(--accent-red-glow);
+}
+
+.primary:hover {
+  box-shadow: 0 8px 25px rgba(244, 63, 94, 0.7);
+  transform: translateY(-2px);
+}
+
+.secondary {
+  background: rgba(51, 65, 85, 0.75);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.secondary:hover {
+  background: rgba(71, 85, 105, 0.95);
+}
+
+.pulse-btn {
+  animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px var(--accent-red-glow); }
+  50% { box-shadow: 0 0 28px rgba(244, 63, 94, 0.85); }
+}
+
+.divider {
+  margin: 16px 0;
+  font-size: 11px;
+  color: #64748b;
+  letter-spacing: 1.5px;
+  position: relative;
+}
+
+/* Lobby Room Code & Share Box */
+.room-header {
+  margin-bottom: 12px;
+}
+
+.room-header .label {
+  font-size: 11px;
+  color: #94a3b8;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #f43f5e, #9f1239);
+  padding: 6px 22px;
+  border-radius: 12px;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  box-shadow: 0 4px 18px var(--accent-red-glow);
+}
+
+.share-box {
+  margin: 14px 0;
+  background: rgba(2, 6, 23, 0.6);
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.share-box input {
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--accent-blue);
+  background: rgba(15, 23, 42, 0.9);
+  padding: 10px;
+}
+
+.invite-notice {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Player List in Lobby & Reveal */
+.player-list {
+  list-style: none;
+  margin: 16px 0;
+  text-align: left;
+}
+
+.player-list li {
+  background: rgba(2, 6, 23, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+/* Game Screen Elements */
+.phase-indicator {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.phase-indicator.day {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.role-box {
+  background: rgba(2, 6, 23, 0.8);
+  padding: 14px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.role-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+}
+
+.role-box strong {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ألوان خاصة بكل دور */
+.role-mafia { border-color: #f43f5e; box-shadow: inset 0 0 20px rgba(244, 63, 94, 0.2); }
+.role-mafia strong { color: #fb7185; }
+
+.role-doctor { border-color: #10b981; box-shadow: inset 0 0 20px rgba(16, 185, 129, 0.2); }
+.role-doctor strong { color: #34d399; }
+
+.role-detective { border-color: #38bdf8; box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.2); }
+.role-detective strong { color: #38bdf8; }
+
+.role-hakim { border-color: #a855f7; box-shadow: inset 0 0 20px rgba(168, 85, 247, 0.2); }
+.role-hakim strong { color: #c084fc; }
+
+.role-citizen { border-color: #94a3b8; }
+.role-citizen strong { color: #e2e8f0; }
+
+.banner {
+  background: rgba(30, 41, 59, 0.85);
+  border-left: 4px solid var(--accent-red);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.alert {
+  background: linear-gradient(135deg, #0284c7, #1d4ed8);
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+}
+
+.section-title {
+  font-size: 15px;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+
+/* Players Grid */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.player-card {
+  background: rgba(2, 6, 23, 0.75);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  padding: 16px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  color: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.player-card:hover:not(:disabled) {
+  border-color: var(--accent-red);
+  background: rgba(244, 63, 94, 0.15);
+  transform: translateY(-2px);
+}
+
+.player-card:disabled {
+  cursor: default;
+}
+
+.player-card.dead {
+  opacity: 0.35;
+  text-decoration: line-through;
+  background: rgba(15, 23, 42, 0.4);
+  cursor: not-allowed;
+}
+
+.player-card.selected {
+  border-color: #eab308;
+  background: rgba(234, 179, 8, 0.2);
+  box-shadow: 0 0 15px rgba(234, 179
